@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>SaaS Revenue Model</title>
+
+<style>
+body {
+    margin: 0;
+    background: #f7f4ef;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.slide {
+    width: 1200px;
+    height: 700px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pyramid {
+    width: 900px;
+}
+
+/* ===== LAYER ===== */
+.layer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+}
+
+.layer h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.layer p {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: #555;
+}
+
+/* ===== WIDTH ===== */
+.pay { width: 100%; border-left: 8px solid #2a9d8f; }
+.sub { width: 78%; margin-left: 11%; border-left: 8px solid #e9c46a; }
+.lic { width: 56%; margin-left: 22%; border-left: 8px solid #e76f51; }
+
+/* ===== MINI VISUAL ===== */
+.visual {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 22px;
+}
+
+.badge {
+    background: #264653;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* ===== FOOT NOTE ===== */
+.note {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #264653;
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide">
+    <div class="pyramid">
+
+        <!-- LICENSING -->
+        <div class="layer lic">
+            <div>
+                <h3>Licensing</h3>
+                <p>Tích hợp hệ thống số hóa văn bằng</p>
+            </div>
+            <div class="visual">
+                🎓 ── 💼
+                <span class="badge">Hợp đồng lớn</span>
+            </div>
+        </div>
+
+        <!-- SUBSCRIPTION -->
+        <div class="layer sub">
+            <div>
+                <h3>Subscription</h3>
+                <p>Gói thuê bao hàng tháng</p>
+            </div>
+            <div class="visual">
+                🏢 ↻ 💳
+                <span class="badge">Doanh thu định kỳ</span>
+            </div>
+        </div>
+
+        <!-- PAY PER CHECK -->
+        <div class="layer pay">
+            <div>
+                <h3>Pay-per-check</h3>
+                <p>Thu phí theo mỗi lượt xác thực</p>
+            </div>
+            <div class="visual">
+                🔍 🔍 🔍 → 💰
+                <span class="badge">Số lượng lớn</span>
+            </div>
+        </div>
+
+        <div class="note">
+            Biên lợi nhuận cao nhờ hạ tầng Blockchain NDAChain tối ưu
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

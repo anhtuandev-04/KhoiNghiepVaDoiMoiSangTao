@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thống kê thực trạng thị trường tuyển dụng</title>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f6f3ee;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 30px 10px 10px;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #fffdf9;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .desc {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        canvas {
+            max-height: 260px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>THỰC TRẠNG VÀ “NỖI ĐAU” CỦA THỊ TRƯỜNG TUYỂN DỤNG</h1>
+
+<div class="container">
+
+    <!-- Biểu đồ 1 -->
+    <div class="card">
+        <h2>Thực trạng báo động</h2>
+        <div class="desc">Tỷ lệ ứng viên làm đẹp hồ sơ</div>
+        <canvas id="chartHonesty"></canvas>
+    </div>
+
+    <!-- Biểu đồ 2 -->
+    <div class="card">
+        <h2>Thiệt hại kinh tế</h2>
+        <div class="desc">Chi phí tổn thất khi tuyển sai nhân sự</div>
+        <canvas id="chartCost"></canvas>
+    </div>
+
+    <!-- Biểu đồ 3 -->
+    <div class="card">
+        <h2>Nghịch lý vận hành</h2>
+        <div class="desc">Thời gian xác minh hồ sơ thủ công</div>
+        <canvas id="chartTime"></canvas>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 – Mô phỏng dữ liệu phục vụ nghiên cứu & trình bày giải pháp
+</footer>
+
+<script>
+    /* ===== BIỂU ĐỒ 1: Thực trạng báo động ===== */
+    new Chart(document.getElementById("chartHonesty"), {
+        type: "doughnut",
+        data: {
+            labels: ["Làm đẹp hồ sơ", "Trung thực"],
+            datasets: [{
+                data: [70, 30],
+                backgroundColor: ["#e76f51", "#2a9d8f"],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+
+    /* ===== BIỂU ĐỒ 2: Thiệt hại kinh tế ===== */
+    new Chart(document.getElementById("chartCost"), {
+        type: "bar",
+        data: {
+            labels: ["Lương", "Đào tạo lại", "Hiệu suất kém", "Chi phí cơ hội"],
+            datasets: [{
+                label: "Triệu VNĐ / năm",
+                data: [240, 30, 20, 10],
+                backgroundColor: "#f4a261"
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Triệu VNĐ"
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+    /* ===== BIỂU ĐỒ 3: Nghịch lý vận hành ===== */
+    new Chart(document.getElementById("chartTime"), {
+        type: "line",
+        data: {
+            labels: ["Ngày 1", "Ngày 5", "Ngày 10", "Ngày 15", "Ngày 20", "Ngày 25", "Ngày 30"],
+            datasets: [{
+                label: "Thời gian xác minh (ngày)",
+                data: [1, 5, 10, 15, 20, 25, 30],
+                fill: true,
+                borderColor: "#264653",
+                backgroundColor: "rgba(38,70,83,0.15)",
+                tension: 0.3
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 30
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

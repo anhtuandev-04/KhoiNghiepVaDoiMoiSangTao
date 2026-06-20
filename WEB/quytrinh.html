@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quy trình 3 mắt xích niềm tin</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f6f3ee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .process-wrapper {
+            width: 380px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .step {
+            background: #fffdf9;
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        /* MŨI TÊN */
+        .arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 18px 0;
+        }
+
+        .arrow-line {
+            width: 2px;
+            height: 26px;
+            background: #555;
+        }
+
+        .arrow-head {
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-top: 10px solid #555;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #264653;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 auto 12px;
+        }
+
+        .step.step-2 .step-number {
+            background: #2a9d8f;
+        }
+
+        .step.step-3 .step-number {
+            background: #e76f51;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="process-wrapper">
+    <div class="title">Quy trình 3 mắt xích niềm tin</div>
+
+    <div class="step step-1">
+        <div class="step-number">1</div>
+        Cấp phát (Issuance)
+    </div>
+
+    <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+    </div>
+
+    <div class="step step-2">
+        <div class="step-number">2</div>
+        Sở hữu (Holding)
+    </div>
+
+    <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+    </div>
+
+    <div class="step step-3">
+        <div class="step-number">3</div>
+        Xác thực (Verification)
+    </div>
+</div>
+
+</body>
+</html>

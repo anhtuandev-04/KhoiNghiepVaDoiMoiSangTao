@@ -1,0 +1,210 @@
+PHẦN 1: TỔNG QUAN VỆ KHỞI NGHIỆP CÔNG NGHỆ A ĐÔI MỚI BÀNG TẠG
+
+1. Startup là gì theo định nghĩa cốt lõi và mục tiêu tiềm kiểm của nó khác gì so với doanh nghiệp truyền thống?
+
+2. Phân tích định nghĩa của Paul Graham: "Startup là một công ty được thiết kế để phát triển nhanh chóng
+
+3. Tại sao môi trường hoạt động của Startup lại được coi là không chắc chắn và đầy rủi ro
+
+4. Giải thích đặc trưng "Nhiều giá thuyết" của một Startup. Tại sao các giá định cần được kiểm chứng
+
+5. Sự khác biệt cơ bản giữa việc tối ưu hóa lợi nhuận hiện có và việc thử nghiệm liên tục trong khởi nghiệp là gi?
+
+6. Định nghĩa Đổi mới sáng tạo (Innovation). Tại sao nó không chỉ đơn thuần là tạo ra ý tưởng mới
+
+
+
+7. Làm thế nào để biển một ý tưởng mới thành GIÁ TRỊ THỰC TIỄN cho xã hội và doanh nghiệp
+
+8. Vai trò của khởi nghiệp CNTT trong việc thúc đẩy Chuyển đổi số cho các doanh nghiệp truyền thống là gì
+
+9. Phần tích khái niệm Startup Công nghệ (Tech Startup) Yếu tố nào tạo nên lợi thế cạnh tranh cho mô hình này?
+
+10. Tại sao khả năng mở rộng (scalable) và chi phí biển thấp lại là lợi thế của Tech Startup?
+
+11. Trình bày khuyến nghị của UNDP về việc Startup cần tạo ra tác động nã bội và môi trường bền vững
+
+12 Xu hướng GenAI & Al Automation trong giai đoạn 2025-2030 sê tác động thế nào đần khôi nghiệp cáng
+
+13. NIC là tổ chức nào và đồng vai trò gì trong hệ sinh thái khởi nghiệp Việt Nam?
+
+14. Tại sao Tư duy mô hình kinh doanh lại cần thiết cho sinh viên CNTT hơn là chỉ giới lập trình
+
+15. Thể nào là Tư duy dữ liệu (Data-Driven) trong việc đưa ra quyết định của doanh nhân cứng nghệ?
+
+16 Mục tiêu cốt lối của việc học môn Khởi nghiệp Đổi mới sáng tạo đối với sinh viên là gì?
+
+17 Phân tích lợi thể của sinh viên CNTT trong việc khai thác dữ liệu khi khởi nghiệp
+
+18 Đặc thù của lĩnh vực Aquatech trong hệ sinh thái khởi nghiệp tại Đồng bằng sông Cửu Lưng là gì?
+
+19. Tại sao tư duy thích ứng nhanh lại quan trọng đối với một người làm khởi nghiệp?
+
+20 Phân biệt giữa kinh doanh truyền thống và Startup dựa trên khả năng lập lại của mô hình kinh doanh
+
+
+
+
+
+PHẦN 2: TƯ DUY SÁNG TẠO & DESIGN THINKING
+
+21. Tư duy sáng tạo giúp chuyển hóa ý tưởng thành hành động và giải pháp cụ thể như thế nào?
+
+22. Tại sao việc không hiểu khách hàng lại là nguyên nhân chính dẫn đến 95% startup thất bại?
+
+23. So sánh sự khác biệt giữa Tư duy phân kỳ (Divergence) và Tư duy hội tụ (Canvergral)
+
+24 Khi nào chúng ta nên sử dụng tư duy phân kỳ để tạo ra nhiều giải pháp nhất có thế?
+
+25. Liệt kê và giải thích ngắn gọn 5 giai đoạn của quy trình Design Thinking.
+
+26. Tại sao Empathize (Thấu hiểu) lại là bước đầu tiền và quan trọng nhấn trong Design Thinking)
+
+28. Trong giai đoạn thầu hiểu, tại sao không nên hỏi khách hàng trực tiếp rằng "Bạn muốn tính năng gì?”
+
+29 Làm thế nào để đặt những câu hỏi gợi mở hiệu quá khi phỏng vấn người dùng?
+
+30. Trình bảy cấu trúc một bản Xác định vấn đề (Problem Statement) hiệu quả.
+
+31. Tại sao cần xác định nguyên nhân cốt lõi của vấn đề thay vì chỉ nhìn vào bề nổi?
+
+32. Kỹ thuật How Might We (HMW) đóng vai trò gì trong việc chuyển đổi vấn đề thành cơ hội?
+
+33. Mục tiêu của giai đoạn Ideate là gì? Tại sao tính khả thi không được đặt lên hàng đầu ở bước này?
+
+34. Giải thích ý nghĩa của chữ A (Adapt) trong kỹ thuật SCAMPER thông qua ví dụ tự động hóa.
+
+35. Chữ E (Eliminate) trong SCAMPER giúp đơn giản hóa trải nghiệm người dùng như thế nào?
+
+36. Vai trò điều phối của Nón Xanh Dương trong phương pháp Sáu chiếc nón tư duy là gì?
+
+37. Nón Trắng đại diện cho loại thông tin nào trong quá trình thảo luận nhóm?
+
+38. Cách sử dụng Nón Đỏ để bộc lộ trực giác và cảm xúc trong sáng tạo. (Thông tin từ kiến thức chung về Six Hats, được gợi ý từ nguồn)
+
+39. Tại sao cần có Nón Đen để nhận diện rủi ro trước khi triển khai ý tưởng?
+
+40. Sự khác biệt giữa Nón Vàng (lợi ích) và Nón Xanh Lá (ý tưởng mới).
+
+câu 41 Mục đích việc xây dựng Prototype(Mẫu thử nghiệm) trong thời gian ngắn và chi phí thấp là gì ?
+
+câu 42 Think Aloud Protocol giúp ích gì trong quá trình kiểm thử sản phẩm với người dùng ?
+
+câu 43 Tại sao một nỗi đau (Pain point) của khách hàng phải đủ lớn thì họ mới chấp nhận giải pháp mới ?
+
+Câu 44 Phân tích các đặc điểm của Emotional Pain Point (Nỗi đau cảm xúc).
+
+Câu 45 Social Pain Point ảnh hưởng đến thế nào đến ưu tín và vị thế xã hội của khách hàng?
+
+Câu 46 So sánh nỗi đau về chức năng (Functional) và nỗi đau về tài chính (Financial).
+
+Câu 47 Trợ lý Human-Centered design (Thiết kế lấy con người làm trung tâm) là gì ?
+
+Câu 48 Làm thế nào để thu nhập phản hồi định tính hiệu quả sau khi người dùng sử dụng Prototype?
+
+Câu 49 Trong kĩ thuật SCAMPER , việc thay thế một bộ phận bằng công nghệ mới thuộc chữ cái nào ?
+
+Câu 50 Tại sao Design lại yêu cầu sự thử nghiệm và lặp lại liên tục ?
+
+Câu 51 Cách kết hợp thông tin khách quan (Nón trắng ) và sự sáng tạo (Nón xanh lá ) để giải quyết vấn đề.
+
+Câu 52 Phân tích một ví dụ về việc kết hợp (combine) các dịch vụ để tạo ra giá trị mới theo SCAMPER.
+
+Câu 53 Tại sao việc quan sát hành vi người dùng lại quan trọng hơn chỉ nghe họ nói ?
+
+Câu 54 Làm thế nào để xây dựng một Empathy Map (Bản đồ thấu hiểu) cơ bản ?
+
+Câu 55 Ý nghĩa của việc “không phán xét” trong tư duy phân kỳ .
+
+Câu 56 Các xác định đối tượng khách hàng mục tiêu trong bản Problem Statement.
+
+Câu 57 Tại sao design thinking lại là một công cụ mạnh mẽ cho các Tech Startup?
+
+Câu 58 Mối quan hệ giữa thấu hiểu nỗi đau và việc tạo ra Giá trị đề xuất (Value Proposition)
+
+Câu 59. Làm thế nào để Prototype giúp giảm thiểu rủi ro hiểu lầm giữa nhà phát triển và người dùng?
+
+Câu 60. Phân tích tầm quan trọng của việc thay đổi thứ tự trong quy trình để tối ưu hóa theo SCAMPER.
+
+PHẦN 3: LEAN STARTUP & MVP
+
+
+
+Câu 61: Phương pháp luận Lean Startup (Khởi nghiệp tinh gọn) giúp giảm thiểu rủi ro kinh doanh như thế nào?
+
+Câu 62: Phân tích triết lý:”Fail Fast-Learn Faster”(Thất bại nhanh - học nhanh hơn)?
+
+Câu 63: Trình bày chi tiết ba giai đoạn của vòng lặp Build-Measure-Learn (BML)?
+
+Câu 64: Tại sao Lean Startup lại ưu tiên Giả thuyết có thể kiểm chứng hơn là một bản kế hoạch cố định?
+
+Câu 65: Định nghĩa sản phẩm khả dụng tối thiểu (MVP). Tại sao nó không phải là một sản phẩm giá rẻ?
+
+Câu 66: MVP cần đáp ứng tiêu chí nào để có thể đo lường được hành vi thực của khách hàng?
+
+Câu 67: Cách thức hoạt động và mục đích của một Landing Page MVP?
+
+Câu 70: Tại sao cần tránh Vanity metrics (chỉ số phù phiếm) như lượt “Like” trên mạng xã hội?
+
+Câu 72: Giai đoạn Learn trong chu trình BML giúp Startup đưa ra những quyết định chiến lược gì?
+
+Câu 73: Khái niệm Pivot (Xoay trục) là gì và khi  nào một startup cần thực hiện nó?
+
+Câu 74: Tại sao khi không có người dùng sẵn lòng trả tiền, Startup nên cân nhắc pivot?
+
+Câu 75: Sai lầm phổ biến của sinh viên CNTT khi xây dựng sản phẩm quá lớn mà không kiểm chứng là gì?
+
+Câu 76: Phân tích ví dụ về việc sử dụng Demo IoT đơn giản để kiểm chứng giả thuyết về nhu cầu của nông dân?
+
+Câu 77: làm thế nào để thiết lập một tiêu chí thành công (Success metric) cho một MVP?
+
+Câu 78: Mối quan hệ giữa việc học hỏi từ dữ liệu và đưa ra quyết định trong Lean Startup?
+
+Câu 79: Tại sao Build - Measure - Learn lại là một vòng tuần hoàn liên tục?
+
+Câu 80: MVP giúp startup tiết kiệm nguồn lực (thời gian, tiền bạc) như thế nào?
+
+Câu 81: Phân tích 1 trường hợp Startup phải Pivot do giả thuyết ban đầu về công nghệ bị sai
+
+Câu 82: Làm thế nào để chuyển đổi từ 1 bản Prototype sang MVP??
+
+Câu 83: Tầm quan trọng của phản hồi định tính từ khách hàng trong giai đoạn Measure
+
+Câu 84: Tại sao việc tinh chỉnh (Persevere) đôi khi lại khó khăn hơn việc xoay trục (Pivot)??
+
+Câu 85: Cách áp dụng Lean Startup để phát triển 1 tính năng mới trong ứng dụng có sẵn.
+
+Phần 4: Business model Canvas & Pitching
+
+Câu 86: Business Model Canvas (BMC) gồm 9 khối chính nào và chúng liên kết với nhau ra sao??
+
+Câu 87: Khối Value Proposition (Giá trị đề xuất) giải quyết câu hỏi cốt lõi nào của doanh nghiệp??
+
+Câu 88: Giải thích các loại Customer Relationship (Mối quan hệ khách hàng) trong BMC??
+
+Câu 89: Tại sao mô hình Subscription (Đăng ký định kỳ) lại được các Startup phần mềm ưa chuộng??
+
+Câu 90: Đối với một Startup AI, tại sao Dữ liệu (Data) lại là tài nguyên quan trọng nhất (Key Resource)??
+
+Câu 91: Phân biệt chiến lược mở rộng quy mô qua Viral Loop và Referral
+
+Câu 92: Mục tiêu chính của vòng gọi vốn Pre-seed là gì??
+
+Câu 93: Khi nào Startup đã sẵn sàng để tìm kiếm Product-Market Fit (Sự phù hợp giữa sản phẩm và thị trường)??
+
+Câu 94: Giải thích các thông số TAM-SAM-SOM trong slide thuyết trình về thị trường
+
+Câu 95: Tại sao Startup không nên gọi vốn khi chỉ mới có ý tưởng và thiếu MVP??
+
+Câu 96: Trong thang đo đánh giá (Rubric), tại sao Hiểu vấn đề (Insight) lại chiếm trọng số cao nhất (30%)??
+
+Câu 97: Các yếu tố cần có trong một giải pháp công nghệ (AI/IoT/App) để đạt điểm cao trong đánh giá
+
+Câu 98: Tầm quan trọng của slide Roadmap trong 1 bản Pitch Deck chuẩn quốc tế
+
+Câu 99: Làm thế nào để chứng minh mô hình kinh doanh của bạn có khả năng sinh lời trong tương lai??
+
+Câu 100: Vai trò của các Đối tác chính (Key Partners) trong việc vận hành mô hình BMC hiệu quả
+
+
+

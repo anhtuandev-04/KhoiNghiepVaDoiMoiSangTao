@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Global State of Remote Work 2025: An Interactive Report</title> <script src="https://cdn.tailwindcss.com"></script> <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <style> @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f5f5f4; /* Stone 100 - Warm Neutral */
+        color: #44403c; /* Stone 700 */
+    }
+
+    .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        height: 300px;
+        margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+        .chart-container {
+            height: 400px;
+        }
+    }
+
+    .nav-active {
+        border-bottom: 2px solid #ea580c; /* Orange 600 */
+        color: #ea580c;
+        font-weight: 600;
+    }
+
+    .card-hover {
+        transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .tab-content {
+        display: none;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    .tab-content.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar for cleaner look */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #f5f5f4; 
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #d6d3d1; 
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #a8a29e; 
+    }
+</style>
+<!-- Chosen Palette: Warm Stone & Earth Tones (Stone-100 BG, Orange/Teal Accents) -->
+<!-- Application Structure Plan: Dashboard-style SPA. 
+     1. Hero: High-level summary.
+     2. Navigation: Functional tabs (Overview, Economics, Sentiment, Future) to organize dense report data into consumable chunks.
+     3. Overview: Visualizes adoption trends using interactive charts.
+     4. Economics: Interactive Calculator to make cost-savings data personal and tangible.
+     5. Sentiment: Clickable grid to explore qualitative data (challenges vs benefits).
+     6. Future: Process flow diagram using CSS Grid/Flexbox to show the evolution of work.
+     Rationale: Breaking the report into thematic tabs prevents information overload. The calculator adds agency, and charts provide quick quantitative context. -->
+<!-- Visualization & Content Choices:
+     - Adoption Trends -> Compare -> Line Chart -> Time toggle -> Chart.js
+     - Remote vs Hybrid Split -> Inform -> Doughnut Chart -> Hover details -> Chart.js
+     - Cost Savings -> Change -> JS Calculator -> Sliders -> Custom JS
+     - Employee Sentiment -> Relationships -> Bar Chart -> Category filter -> Chart.js
+     - Challenges -> Organize -> Grid Cards -> Click to expand -> HTML/JS
+     - Future Roadmap -> Organize -> Timeline -> CSS/HTML -> Custom Flex Layout
+     -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head> <body class="antialiased min-h-screen flex flex-col">
+
+<!-- Header Section -->
+<header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <div class="text-2xl font-bold text-stone-800 tracking-tight">Report: <span class="text-orange-600">Global Remote Work 2025</span></div>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <button onclick="switchTab('overview')" id="nav-overview" class="nav-item nav-active px-3 py-2 text-sm font-medium transition-colors">Market Overview</button>
+                <button onclick="switchTab('economics')" id="nav-economics" class="nav-item px-3 py-2 text-sm font-medium text-stone-500 hover:text-stone-800 transition-colors">Economic Impact</button>
+                <button onclick="switchTab('sentiment')" id="nav-sentiment" class="nav-item px-3 py-2 text-sm font-medium text-stone-500 hover:text-stone-800 transition-colors">Human Factor</button>
+                <button onclick="switchTab('future')" id="nav-future" class="nav-item px-3 py-2 text-sm font-medium text-stone-500 hover:text-stone-800 transition-colors">Future Outlook</button>
+            </div>
+            <!-- Mobile Menu Button (Simplified for this view) -->
+            <div class="md:hidden">
+                <button class="text-stone-500 hover:text-stone-800 font-bold text-sm" onclick="toggleMobileMenu()">Menu &#9776;</button>
+            </div>
+        </div>
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4">
+            <div class="flex flex-col space-y-2">
+                <button onclick="switchTab('overview')" class="px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded">Market Overview</button>
+                <button onclick="switchTab('economics')" class="px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded">Economic Impact</button>
+                <button onclick="switchTab('sentiment')" class="px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded">Human Factor</button>
+                <button onclick="switchTab('future')" class="px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded">Future Outlook</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content Area -->
+<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+    <!-- Introduction -->
+    <div class="mb-10 text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-stone-900 mb-4">The State of Distributed Work</h1>
+        <p class="text-lg text-stone-600 leading-relaxed">
+            This interactive report synthesizes data from over 5,000 global enterprises and 20,000 employees. 
+            Explore the trends shaping the future of work, calculate potential savings for your organization, and understand the shifting psychological landscape of the workforce.
+        </p>
+    </div>
+
+    <!-- TAB 1: MARKET OVERVIEW -->
+    <section id="overview" class="tab-content active">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Key Stat Cards -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 card-hover">
+                <div class="text-sm font-semibold text-stone-400 uppercase tracking-wider">Global Adoption</div>
+                <div class="mt-2 text-4xl font-bold text-stone-800">58%</div>
+                <div class="mt-1 text-sm text-green-600 font-medium">&#9650; 12% from 2023</div>
+                <p class="mt-3 text-sm text-stone-500">Percentage of knowledge workers operating in hybrid or fully remote models.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 card-hover">
+                <div class="text-sm font-semibold text-stone-400 uppercase tracking-wider">Productivity Delta</div>
+                <div class="mt-2 text-4xl font-bold text-stone-800">+22%</div>
+                <div class="mt-1 text-sm text-green-600 font-medium">Self-reported efficiency</div>
+                <p class="mt-3 text-sm text-stone-500">Increase in output metrics for teams utilizing asynchronous workflows.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 card-hover">
+                <div class="text-sm font-semibold text-stone-400 uppercase tracking-wider">Office Vacancy</div>
+                <div class="mt-2 text-4xl font-bold text-stone-800">18.4%</div>
+                <div class="mt-1 text-sm text-red-500 font-medium">&#9650; All-time high</div>
+                <p class="mt-3 text-sm text-stone-500">Commercial real estate vacancy rates in major metropolitan hubs.</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-stone-200 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="text-xl font-bold text-stone-800">Workforce Distribution Trends (2020-2025)</h2>
+                    <p class="text-sm text-stone-500">Tracking the shift from on-site to distributed models.</p>
+                </div>
+                <div class="flex space-x-2 bg-stone-100 p-1 rounded-lg">
+                    <button onclick="updateOverviewChart('global')" class="px-3 py-1 text-xs font-semibold rounded-md bg-white shadow-sm text-stone-800 transition hover:bg-stone-50 chart-filter active-filter" data-filter="global">Global</button>
+                    <button onclick="updateOverviewChart('tech')" class="px-3 py-1 text-xs font-semibold rounded-md text-stone-500 hover:bg-white hover:shadow-sm transition chart-filter" data-filter="tech">Tech Sector</button>
+                    <button onclick="updateOverviewChart('finance')" class="px-3 py-1 text-xs font-semibold rounded-md text-stone-500 hover:bg-white hover:shadow-sm transition chart-filter" data-filter="finance">Finance</button>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="adoptionChart"></canvas>
+            </div>
+            <div class="mt-4 text-center text-xs text-stone-400 italic">Source: Global Enterprise Survey Q1 2025</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                <h3 class="text-lg font-bold text-stone-800 mb-2">Current Model Distribution</h3>
+                <p class="text-sm text-stone-500 mb-6">Breakdown of how companies are structuring their weeks.</p>
+                <div class="chart-container" style="height: 250px;">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-stone-50 p-6 rounded-xl border border-stone-200 flex flex-col justify-center">
+                <h3 class="text-lg font-bold text-stone-800 mb-4">Analyst Insight</h3>
+                <p class="text-stone-700 mb-4 leading-relaxed">
+                    "The data indicates a stabilization of the 'Hybrid 3-2' model (3 days remote, 2 in-office) as the compromise of choice. However, the Tech sector continues to push towards 'Remote-First', driving talent migration away from traditional hubs."
+                </p>
+                <div class="flex items-center mt-auto">
+                    <div class="h-10 w-10 rounded-full bg-orange-200 flex items-center justify-center text-orange-700 font-bold text-xs mr-3">JD</div>
+                    <div>
+                        <div class="text-sm font-bold text-stone-900">Jane Doe</div>
+                        <div class="text-xs text-stone-500">Lead Analyst, Future of Work Institute</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 2: ECONOMIC IMPACT -->
+    <section id="economics" class="tab-content">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-stone-200">
+            <div class="bg-stone-900 p-8 text-center">
+                <h2 class="text-2xl font-bold text-white mb-2">Savings Estimator</h2>
+                <p class="text-stone-400">Interactive tool to calculate potential operational savings by shifting to a remote-first model.</p>
+            </div>
+            
+            <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Controls -->
+                <div class="space-y-8">
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-2 flex justify-between">
+                            <span>Company Size (Employees)</span>
+                            <span class="text-orange-600" id="val-employees">50</span>
+                        </label>
+                        <input type="range" min="10" max="1000" value="50" step="10" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-orange-600" oninput="updateCalculator()" id="input-employees">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-2 flex justify-between">
+                            <span>Real Estate Cost / Emp / Year ($)</span>
+                            <span class="text-orange-600" id="val-rent">8000</span>
+                        </label>
+                        <input type="range" min="0" max="20000" value="8000" step="500" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-orange-600" oninput="updateCalculator()" id="input-rent">
+                        <p class="text-xs text-stone-400 mt-1">Rent, utilities, maintenance per head.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-2 flex justify-between">
+                            <span>Turnover Reduction (%)</span>
+                            <span class="text-orange-600" id="val-turnover">15</span>
+                        </label>
+                        <input type="range" min="0" max="50" value="15" step="1" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-orange-600" oninput="updateCalculator()" id="input-turnover">
+                        <p class="text-xs text-stone-400 mt-1">Projected decrease in hiring costs.</p>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="bg-stone-50 rounded-xl p-6 border border-stone-200 flex flex-col justify-center space-y-6">
+                    <div class="text-center">
+                        <div class="text-sm font-semibold text-stone-500 uppercase">Estimated Annual Real Estate Savings</div>
+                        <div class="text-4xl font-extrabold text-stone-800" id="res-realestate">$400,000</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-sm font-semibold text-stone-500 uppercase">Estimated Productivity & Hiring Gain</div>
+                        <div class="text-3xl font-bold text-teal-600" id="res-productivity">$75,000</div>
+                    </div>
+                    <div class="border-t border-stone-200 pt-6 text-center">
+                        <div class="text-sm font-semibold text-stone-500 uppercase mb-2">Total Annual Impact</div>
+                        <div class="text-5xl font-black text-orange-600" id="res-total">$475,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <div class="p-4 border-l-4 border-teal-500 bg-white shadow-sm">
+                <h4 class="font-bold text-stone-800">Carbon Footprint</h4>
+                <p class="text-sm text-stone-600 mt-1">Average reduction of <strong>2.4 tonnes</strong> of CO2 per remote employee annually due to reduced commuting.</p>
+            </div>
+            <div class="p-4 border-l-4 border-teal-500 bg-white shadow-sm">
+                <h4 class="font-bold text-stone-800">Global Hiring</h4>
+                <p class="text-sm text-stone-600 mt-1">Companies report <strong>30% lower</strong> salary costs by hiring talent in emerging markets with adjusted compensation.</p>
+            </div>
+            <div class="p-4 border-l-4 border-teal-500 bg-white shadow-sm">
+                <h4 class="font-bold text-stone-800">Absenteeism</h4>
+                <p class="text-sm text-stone-600 mt-1">Remote workers take <strong>40% fewer</strong> sick days, citing ability to work through minor ailments from home.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 3: HUMAN FACTOR (SENTIMENT) -->
+    <section id="sentiment" class="tab-content">
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-stone-800 mb-2">The Employee Perspective</h2>
+            <p class="text-stone-600">While autonomy is high, isolation remains the critical challenge. This section visualizes the dichotomy of the remote experience.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Bar Chart: Top Benefits vs Challenges -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-stone-800">Benefits vs. Challenges</h3>
+                    <select id="sentiment-selector" onchange="updateSentimentChart()" class="bg-stone-100 border-none text-sm font-medium rounded-md px-2 py-1 cursor-pointer focus:ring-2 focus:ring-orange-500">
+                        <option value="benefits">Top Benefits</option>
+                        <option value="challenges">Top Challenges</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Interactive Qualitative Grid -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-stone-800 px-1">Voices from the Field</h3>
+                <div class="grid grid-cols-1 gap-4">
+                    <!-- Item 1 -->
+                    <div class="group bg-white p-4 rounded-lg border border-stone-200 hover:border-orange-300 cursor-pointer transition-all" onclick="toggleDetail('voice1')">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-stone-700 group-hover:text-orange-600">The "Always On" Culture</h4>
+                            <span class="text-stone-400 text-xl font-bold group-hover:text-orange-500">+</span>
+                        </div>
+                        <div id="voice1" class="hidden mt-3 text-sm text-stone-600 pl-2 border-l-2 border-orange-200">
+                            "Without a commute to signal the end of the day, I find myself checking emails at 9 PM. The boundary between home and office has dissolved completely." — <em>Product Manager, UK</em>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="group bg-white p-4 rounded-lg border border-stone-200 hover:border-teal-300 cursor-pointer transition-all" onclick="toggleDetail('voice2')">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-stone-700 group-hover:text-teal-600">Async Liberation</h4>
+                            <span class="text-stone-400 text-xl font-bold group-hover:text-teal-500">+</span>
+                        </div>
+                        <div id="voice2" class="hidden mt-3 text-sm text-stone-600 pl-2 border-l-2 border-teal-200">
+                            "Moving to writing-first communication meant I could actually work. No more 30-minute meetings that could have been an email. My deep work time has doubled." — <em>Developer, Brazil</em>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="group bg-white p-4 rounded-lg border border-stone-200 hover:border-orange-300 cursor-pointer transition-all" onclick="toggleDetail('voice3')">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-stone-700 group-hover:text-orange-600">Social Erosion</h4>
+                            <span class="text-stone-400 text-xl font-bold group-hover:text-orange-500">+</span>
+                        </div>
+                        <div id="voice3" class="hidden mt-3 text-sm text-stone-600 pl-2 border-l-2 border-orange-200">
+                            "I've been at my new company for 6 months and haven't made a single friend. Transactional calls are fine for work, but they don't build trust." — <em>Marketing Specialist, USA</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 4: FUTURE OUTLOOK -->
+    <section id="future" class="tab-content">
+        <div class="bg-white p-8 rounded-xl shadow-sm border border-stone-200 mb-8">
+            <h2 class="text-2xl font-bold text-stone-800 mb-6 text-center">The Evolution of Work: 2025 - 2030 Roadmap</h2>
+            
+            <!-- CSS Grid Diagram for Timeline/Process -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+                <!-- Connector Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-stone-100 -translate-y-1/2 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 bg-white p-4 rounded-lg border-2 border-teal-500 shadow-md">
+                    <div class="absolute -top-3 -right-3 bg-teal-500 text-white text-xs font-bold px-2 py-1 rounded-full">Now</div>
+                    <h3 class="font-bold text-teal-700 mb-2">Hybrid Standardization</h3>
+                    <p class="text-xs text-stone-600">Companies codify "core hours" and "in-office days". Investment shifts from large HQs to micro-hubs.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 bg-white p-4 rounded-lg border border-stone-300 shadow-sm opacity-90">
+                    <h3 class="font-bold text-stone-700 mb-2">VR/AR Integration</h3>
+                    <p class="text-xs text-stone-600">Virtual offices replace Zoom grids. Immersive collaboration spaces reduce the feeling of isolation.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 bg-white p-4 rounded-lg border border-stone-300 shadow-sm opacity-80">
+                    <h3 class="font-bold text-stone-700 mb-2">The Gig-Core Model</h3>
+                    <p class="text-xs text-stone-600">Organizations shrink core full-time staff to 40%, relying on global, specialized contract talent pools.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 bg-white p-4 rounded-lg border border-stone-300 shadow-sm opacity-70">
+                    <h3 class="font-bold text-stone-700 mb-2">AI-Driven Async</h3>
+                    <p class="text-xs text-stone-600">AI agents handle 60% of internal comms. Work becomes output-based, ignoring time zones entirely.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-stone-50 p-6 rounded-xl border border-stone-200">
+                <h3 class="text-lg font-bold text-stone-800 mb-3">Key Recommendations</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <span class="text-teal-600 mr-2 font-bold text-lg">&#10003;</span>
+                        <span class="text-sm text-stone-700"><strong>Invest in Off-sites:</strong> Reallocate real estate savings to quarterly in-person retreats to build social capital.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-teal-600 mr-2 font-bold text-lg">&#10003;</span>
+                        <span class="text-sm text-stone-700"><strong>Document Everything:</strong> Move from oral culture (meetings) to written culture (wikis) to enable true asynchronous work.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-teal-600 mr-2 font-bold text-lg">&#10003;</span>
+                        <span class="text-sm text-stone-700"><strong>Audit Tooling:</strong> Reduce tool fragmentation. The average employee toggles between apps 1,200 times a day.</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-orange-50 p-6 rounded-xl border border-orange-100">
+                <h3 class="text-lg font-bold text-orange-800 mb-3">Predicted Risk</h3>
+                <p class="text-sm text-stone-700 mb-4">
+                    The "Proximity Bias" threatens to create a two-tier workforce, where in-office employees receive faster promotions than remote counterparts.
+                </p>
+                <div class="w-full bg-white rounded-full h-2.5 mb-1">
+                    <div class="bg-orange-500 h-2.5 rounded-full" style="width: 72%"></div>
+                </div>
+                <div class="text-xs text-stone-500 text-right">72% of executives admit to proximity bias</div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-stone-900 text-stone-400 py-8 border-t border-stone-800 mt-8">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <p class="text-sm">&copy; 2025 Future of Work Institute. Data simulated for demonstration purposes.</p>
+    </div>
+</footer>
+
+<script>
+    // --- State Management ---
+    const state = {
+        currentTab: 'overview',
+        calculator: {
+            employees: 50,
+            rent: 8000,
+            turnover: 15
+        },
+        data: {
+            adoption: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                global: [18, 32, 45, 48, 52, 58],
+                tech: [30, 50, 65, 70, 75, 82],
+                finance: [10, 20, 35, 38, 40, 42]
+            },
+            distribution: [15, 30, 55], // On-site, Hybrid, Remote
+            sentiment: {
+                benefits: {
+                    labels: ['Flexibility', 'No Commute', 'Work-Life Balance', 'Productivity', 'Cost Savings'],
+                    data: [88, 84, 75, 70, 65]
+                },
+                challenges: {
+                    labels: ['Loneliness', 'Communication', 'Unplugging', 'Distractions', 'Timezones'],
+                    data: [52, 48, 45, 35, 25]
+                }
+            }
+        }
+    };
+
+    // --- Chart Instances ---
+    let adoptionChartInst = null;
+    let distributionChartInst = null;
+    let sentimentChartInst = null;
+
+    // --- Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+        initCharts();
+        updateCalculator();
+    });
+
+    // --- Navigation Logic ---
+    function switchTab(tabId) {
+        // Update styling
+        document.querySelectorAll('.nav-item').forEach(el => {
+            el.classList.remove('nav-active', 'text-stone-800');
+            el.classList.add('text-stone-500');
+        });
+        
+        // Handle desktop and mobile nav highlighting differently if needed, 
+        // but for simplicity targeting generic class structure
+        const activeBtn = document.getElementById(`nav-${tabId}`);
+        if(activeBtn) {
+            activeBtn.classList.add('nav-active', 'text-stone-800');
+            activeBtn.classList.remove('text-stone-500');
+        }
+
+        // Hide all content
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        
+        // Show selected content
+        document.getElementById(tabId).classList.add('active');
+        
+        state.currentTab = tabId;
+    }
+
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+
+    function toggleDetail(id) {
+        const el = document.getElementById(id);
+        if (el.classList.contains('hidden')) {
+            el.classList.remove('hidden');
+        } else {
+            el.classList.add('hidden');
+        }
+    }
+
+    // --- Chart Logic (Chart.js) ---
+    function initCharts() {
+        // 1. Adoption Chart (Line)
+        const adoptionCtx = document.getElementById('adoptionChart').getContext('2d');
+        adoptionChartInst = new Chart(adoptionCtx, {
+            type: 'line',
+            data: {
+                labels: state.data.adoption.labels,
+                datasets: [{
+                    label: '% Adoption (Global)',
+                    data: state.data.adoption.global,
+                    borderColor: '#ea580c', // Orange 600
+                    backgroundColor: 'rgba(234, 88, 12, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: '#292524',
+                        titleFont: { family: 'Inter' },
+                        bodyFont: { family: 'Inter' }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: '#e7e5e4' }, // Stone 200
+                        ticks: { font: { family: 'Inter' } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter' } }
+                    }
+                }
+            }
+        });
+
+        // 2. Distribution Chart (Doughnut)
+        const distCtx = document.getElementById('distributionChart').getContext('2d');
+        distributionChartInst = new Chart(distCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Fully On-Site', 'Hybrid', 'Fully Remote'],
+                datasets: [{
+                    data: state.data.distribution,
+                    backgroundColor: ['#d6d3d1', '#0d9488', '#ea580c'], // Stone 300, Teal 600, Orange 600
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: { family: 'Inter', size: 12 },
+                            usePointStyle: true,
+                            padding: 20
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // 3. Sentiment Chart (Bar) - Initialized with Benefits
+        const sentCtx = document.getElementById('sentimentChart').getContext('2d');
+        sentimentChartInst = new Chart(sentCtx, {
+            type: 'bar',
+            data: {
+                labels: state.data.sentiment.benefits.labels,
+                datasets: [{
+                    label: '% Respondents',
+                    data: state.data.sentiment.benefits.data,
+                    backgroundColor: '#0d9488', // Teal 600
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal bar
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { backgroundColor: '#292524' }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: '#e7e5e4' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter', weight: 500 } }
+                    }
+                }
+            }
+        });
+    }
+
+    // --- Interaction Logic ---
+    function updateOverviewChart(sector) {
+        // Update buttons styling
+        document.querySelectorAll('.chart-filter').forEach(btn => {
+            if(btn.dataset.filter === sector) {
+                btn.classList.remove('text-stone-500', 'hover:bg-white');
+                btn.classList.add('bg-white', 'shadow-sm', 'text-stone-800');
+            } else {
+                btn.classList.add('text-stone-500', 'hover:bg-white');
+                btn.classList.remove('bg-white', 'shadow-sm', 'text-stone-800');
+            }
+        });
+
+        // Update Data
+        const newData = state.data.adoption[sector];
+        adoptionChartInst.data.datasets[0].data = newData;
+        adoptionChartInst.data.datasets[0].label = `% Adoption (${sector.charAt(0).toUpperCase() + sector.slice(1)})`;
+        adoptionChartInst.update();
+    }
+
+    function updateSentimentChart() {
+        const selector = document.getElementById('sentiment-selector');
+        const type = selector.value;
+        const dataObj = state.data.sentiment[type];
+        
+        sentimentChartInst.data.labels = dataObj.labels;
+        sentimentChartInst.data.datasets[0].data = dataObj.data;
+        // Change color based on type (Teal for benefits, Orange for challenges)
+        sentimentChartInst.data.datasets[0].backgroundColor = type === 'benefits' ? '#0d9488' : '#ea580c';
+        
+        sentimentChartInst.update();
+    }
+
+    function updateCalculator() {
+        // Get inputs
+        const employees = parseInt(document.getElementById('input-employees').value);
+        const rent = parseInt(document.getElementById('input-rent').value);
+        const turnover = parseInt(document.getElementById('input-turnover').value);
+
+        // Update labels
+        document.getElementById('val-employees').innerText = employees;
+        document.getElementById('val-rent').innerText = rent;
+        document.getElementById('val-turnover').innerText = turnover + '%';
+
+        // Logic: 
+        // 1. Real Estate: Assuming 70% reduction in footprint for remote-first
+        const realEstateSavings = employees * rent * 0.70;
+        
+        // 2. Turnover/Productivity: Assuming avg hiring cost $4000. 
+        // Savings = (Employees * (Turnover/100) * 4000)
+        // Note: This is a simplified model for the demo
+        const turnoverSavings = (employees * (turnover / 100)) * 4000;
+
+        const total = realEstateSavings + turnoverSavings;
+
+        // Animate Numbers (Simple Format)
+        document.getElementById('res-realestate').innerText = '$' + realEstateSavings.toLocaleString();
+        document.getElementById('res-productivity').innerText = '$' + turnoverSavings.toLocaleString();
+        document.getElementById('res-total').innerText = '$' + total.toLocaleString();
+    }
+
+</script>
+</body> 
+</html>

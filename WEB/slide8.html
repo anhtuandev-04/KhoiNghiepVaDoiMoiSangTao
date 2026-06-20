@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Lộ trình phát triển NDAChain</title>
+
+<style>
+body {
+    margin: 0;
+    background: #f6f4ef;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.slide {
+    width: 1200px;
+    height: 700px;
+    margin: 40px auto;
+    padding: 60px 40px;
+    box-sizing: border-box;
+}
+
+.title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #264653;
+    margin-bottom: 90px; /* dãn title */
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    padding-top: 40px;
+}
+
+.stage {
+    position: relative;
+    width: 320px;
+    margin-top: 80px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px 26px;
+    box-shadow: 0 16px 35px rgba(0,0,0,0.14);
+}
+
+
+/* ===== STAGE ===== */
+.stage {
+    position: relative;
+    width: 30%;
+    margin-top: 80px; /* dãn box khỏi trục */
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px 26px;
+    box-shadow: 0 16px 35px rgba(0,0,0,0.14);
+}
+
+/* chấm mốc */
+.stage::before {
+    content: "";
+    position: absolute;
+    top: -60px; /* dãn chấm lên trục */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 6px solid #f6f4ef;
+}
+
+/* tiêu đề */
+.stage h3 {
+    margin: 0;
+    font-size: 23px;
+    color: #264653;
+}
+
+/* thời gian */
+.stage .time {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* nội dung */
+.stage .desc {
+    margin-top: 18px;
+    font-size: 16px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* ===== COLOR PER STAGE ===== */
+.stage.gd1::before { background: #2a9d8f; }
+.stage.gd2::before { background: #e9c46a; }
+.stage.gd3::before { background: #e76f51; }
+
+.stage.gd1 .time { color: #2a9d8f; }
+.stage.gd2 .time { color: #e9c46a; }
+.stage.gd3 .time { color: #e76f51; }
+</style>
+</head>
+
+<body>
+
+<div class="slide">
+
+    <div class="title">
+        Lộ trình phát triển NDAChain
+    </div>
+
+    <div class="timeline">
+
+        <div class="stage gd1">
+            <h3>GĐ 1 – MVP</h3>
+            <div class="time">6 tháng</div>
+            <div class="desc">
+                Hoàn thiện MVP hệ thống NDAChain.<br>
+                Thí điểm số hóa <b>500 bằng tốt nghiệp</b> đầu tiên tại
+                <b>ĐH Nam Cần Thơ</b>.
+            </div>
+        </div>
+
+        <div class="stage gd2">
+            <h3>GĐ 2 – Thương mại hóa</h3>
+            <div class="time">12 tháng</div>
+            <div class="desc">
+                Ra mắt phiên bản thương mại tại
+                <b>Cần Thơ & TP.HCM</b>.<br>
+                Phủ sóng <b>50 doanh nghiệp IT</b> đối tác.
+            </div>
+        </div>
+
+        <div class="stage gd3">
+            <h3>GĐ 3 – Mở rộng khu vực</h3>
+            <div class="time">24 tháng</div>
+            <div class="desc">
+                Mở rộng xác thực <b>Working History</b>.<br>
+                Kết nối mạng lưới xác thực văn bằng
+                <b>ASEAN</b>.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
